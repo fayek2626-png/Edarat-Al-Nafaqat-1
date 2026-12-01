@@ -29,6 +29,24 @@ jobs:
         run: |
           PROJ_DIR=$(find . -maxdepth 3 -name "settings.gradle" -printf '%h\n' | head -n 1)
           echo "Building in: $PROJ_DIR"
+          cat > "$PROJ_DIR/settings.gradle" << 'EOF'
+          pluginManagement {
+            repositories {
+              google()
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          dependencyResolutionManagement {
+            repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+            repositories {
+              google()
+              mavenCentral()
+            }
+          }
+          rootProject.name = "EdaratAlNafaqat"
+          include ':app'
+          EOF
           cd "$PROJ_DIR"
           gradle assembleDebug --no-daemon
 
