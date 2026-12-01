@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إدارة النفقات - موبايل</title>
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div id="toast" class="m-toast hidden"></div>
+
+  <!-- Lock Screen -->
+  <div id="m-lock" class="m-lock hidden">
+    <div id="m-lock-card" class="m-lock-card">
+      <img src="fs_logo.png" class="m-logo-lg" alt="FS" />
+      <h2 id="m-lock-title">التطبيق مقفول</h2>
+      <input type="password" id="m-lock-pw" placeholder="••••" />
+      <div id="m-lock-err" class="m-err"></div>
+      <button id="m-btn-unlock" class="m-btn m-btn-primary">فتح</button>
+    </div>
+  </div>
+
+  <!-- Mobile App Header -->
+  <header class="m-header">
+    <div class="m-brand">
+      <img src="fs_logo.png" class="m-logo-sm" alt="FS" />
+      <div>
+        <div id="m-title" class="m-title">إدارة النفقات</div>
+        <div id="m-month-lbl" class="m-subtitle">نوفمبر 2026</div>
+      </div>
+    </div>
+    <div class="m-header-actions">
+      <button id="m-prev-m" class="m-icon-btn">◀</button>
+      <button id="m-next-m" class="m-icon-btn">▶</button>
+      <button id="m-theme-btn" class="m-icon-btn">🌙</button>
+      <button id="m-lang-btn" class="m-pill-btn">EN</button>
+      <button id="m-pw-btn" class="m-icon-btn">🔑</button>
+    </div>
+  </header>
+
+  <!-- Swipeable Pages Container -->
+  <main id="m-pages" class="m-pages">
+    <!-- Page 0: Home -->
+    <section class="m-page active" data-page="0">
+      <div class="wallet-hero">
+        <div class="wallet-top">
+          <span id="w-rem-lbl">المبلغ المتبقي</span>
+          <span id="w-mood-badge" class="mood-pill">😎 ممتاز</span>
+        </div>
+        <div id="w-rem-val" class="wallet-balance">0</div>
+        <div class="wallet-stats">
+          <div class="w-stat"><small id="w-base-lbl">الأساسي</small><strong id="w-base-val">0</strong></div>
+          <div class="w-stat"><small id="w-extra-lbl">الإضافي</small><strong id="w-extra-val">0</strong></div>
+          <div class="w-stat"><small id="w-spent-lbl">المصروف</small><strong id="w-spent-val">0</strong></div>
+        </div>
+      </div>
+
+      <div class="m-quick-row">
+        <button id="m-btn-set-budget" class="m-quick-btn">🏦 <span data-i18n="set_budget">تحديد الميزانية</span></button>
+        <button id="m-btn-add-money" class="m-quick-btn green">✨ <span data-i18n="add_money">إضافة مال</span></button>
+      </div>
+
+      <div class="m-section-hdr">
+        <h3 data-i18n="recent_ops">أحدث العمليات</h3>
+        <small class="swipe-hint" data-i18n="swipe_hint">اسحب يميناً أو يساراً للتنقل</small>
+      </div>
+      <div id="m-recent-list" class="m-card-list"></div>
+    </section>
+
+    <!-- Page 1: Log -->
+    <section class="m-page" data-page="1">
+      <div class="m-search-bar">
+        <input type="text" id="m-search" placeholder="بحث..." />
+        <select id="m-cat-filter"></select>
+      </div>
+      <div class="m-section-hdr">
+        <h3 data-i18n="all_ops">كل المصاريف والإضافات</h3>
+        <button id="m-export-btn" class="m-pill-btn">💾 <span data-i18n="backup">نسخ احتياطي</span></button>
+      </div>
+      <div id="m-all-list" class="m-card-list"></div>
+    </section>
+
+    <!-- Page 2: Analysis -->
+    <section class="m-page" data-page="2">
+      <div class="m-seg">
+        <button class="m-seg-btn" data-mode="weekly" data-i18n="weekly">أسبوعي</button>
+        <button class="m-seg-btn active" data-mode="monthly" data-i18n="monthly">شهري</button>
+        <button class="m-seg-btn" data-mode="yearly" data-i18n="yearly">سنوي</button>
+      </div>
+      <div id="m-an-summary" class="m-an-grid"></div>
+      <div class="m-chart-card">
+        <h4 id="m-chart-title">المصاريف</h4>
+        <div id="m-svg-chart"></div>
+      </div>
+      <div class="m-chart-card">
+        <h4 data-i18n="by_cat">حسب الأقسام</h4>
+        <div id="m-cat-bars"></div>
+      </div>
+    </section>
+
+    <!-- Page 3: Categories & Data -->
+    <section class="m-page" data-page="3">
+      <div class="m-chart-card">
+        <h4 data-i18n="add_cat">إضافة قسم جديد</h4>
+        <div class="m-inline">
+          <input type="text" id="m-cat-name" placeholder="اسم القسم" />
+          <input type="color" id="m-cat-col" value="#4F46E5" class="m-col-pick" />
+          <button id="m-add-cat-btn" class="m-btn m-btn-primary">+</button>
+        </div>
+      </div>
+      <div id="m-cats-list" class="m-card-list"></div>
+      <div class="m-chart-card" style="margin-top:12px">
+        <h4 data-i18n="data_sync">نقل البيانات (نسخة قديمة / حديثة)</h4>
+        <div class="m-quick-row">
+          <button id="m-bak-json" class="m-quick-btn">📤 <span data-i18n="export_data">تصدير البيانات</span></button>
+          <label class="m-quick-btn green" style="text-align:center">
+            📥 <span data-i18n="import_data">استيراد بيانات</span>
+            <input type="file" id="m-imp-json" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Action Button -->
+  <button id="m-fab" class="m-fab">+</button>
+
+  <!-- Bottom Navigation -->
+  <nav class="m-bottom-nav">
+    <button class="m-nav-btn active" data-page="0"><span>🏠</span><small data-i18n="nav_home">الرئيسية</small></button>
+    <button class="m-nav-btn" data-page="1"><span>🧾</span><small data-i18n="nav_log">السجل</small></button>
+    <button class="m-nav-btn" data-page="2"><span>📊</span><small data-i18n="nav_an">التحليل</small></button>
+    <button class="m-nav-btn" data-page="3"><span>🏷️</span><small data-i18n="nav_cats">الأقسام</small></button>
+  </nav>
+
+  <!-- Bottom Sheet Modal -->
+  <div id="m-sheet-bg" class="m-sheet-bg hidden">
+    <div id="m-sheet" class="m-sheet">
+      <div class="m-sheet-handle"></div>
+      <h3 id="m-sheet-title">إضافة مصروف</h3>
+      <div id="m-sheet-body"></div>
+    </div>
+  </div>
+
+  <script src="mobile.js"></script>
+</body>
+</html>
